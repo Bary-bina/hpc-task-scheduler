@@ -2,13 +2,13 @@
 Fault-tolerant distributed task scheduler with lease-based worker coordination, heartbeat monitoring, and dynamic load balancing. Built with C++17, POSIX threads, HTTP/gRPC, and PostgreSQL.
 
 ## Overview
-`hpc-task-scheduler` is a lightweight distributed job execution engine built in C++17 for idempotent, CPU-bound workloads with unknown execution times.
+`hpc-task-scheduler` is a lightweight distributed job execution engine built in C++17 for idempotent, CPU-bound workloads with unknown execution times. 
 
 * **What it does:** Accepts tasks via API, distributes them across dynamic worker pools using a pull-based `lease` + `heartbeat` model, isolates `light` and `heavy` workloads, and automatically recovers orphaned tasks when workers crash.
 * **What it does NOT do (Non-Goals):**
-    * No full enterprise ERP/1C-style business logic or web UI.
-    * No external LLM/GPT API integrations.
-    * No multi-master Raft consensus / full High Availability (HA) for the coordinator in MVP (single coordinator with persistent state recovery).
+  * No full enterprise ERP/1C-style business logic or web UI.
+  * No external LLM/GPT API integrations.
+  * No multi-master Raft consensus / full High Availability (HA) for the coordinator in MVP (single coordinator with persistent state recovery).
 
 ## Architecture (Target)
 * **Coordinator (C++17 + SQLite/PostgreSQL):** Manages task queues, issues time-bounded leases, tracks worker heartbeats, and runs a background reaper to requeue expired tasks.
@@ -29,7 +29,7 @@ Fault-tolerant distributed task scheduler with lease-based worker coordination, 
 4. Verify that the coordinator detects the missed heartbeat, expires the lease, requeues the interrupted task, and completes **100/100 tasks** with zero duplicate results.
 
 ## Benchmarks & Profiling
-> *In progress — see `docs/BENCHMARKS.md` for hardware specs and methodology.*
+> *In progress â€” see `docs/BENCHMARKS.md` for hardware specs and methodology.*
 
 | Configuration | Makespan (s) | Throughput (tasks/s) | Speedup |
 | :--- | :---: | :---: | :---: |
